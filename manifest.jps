@@ -3,7 +3,7 @@ version: 1.8.1
 
 id: openvpn-as
 name: OpenVPN Access Server
-baseUrl: https://raw.githubusercontent.com/sych74/openvpn-as/JE-75142
+baseUrl: https://raw.githubusercontent.com/jelastic-jps/openvpn-as/master
 mixins:
   - configs/vers.yaml
 logo: images/logo.png
