@@ -4,6 +4,8 @@ version: 1.8.1
 id: openvpn-as
 name: OpenVPN Access Server
 baseUrl: https://raw.githubusercontent.com/jelastic-jps/openvpn-as/master
+mixins:
+  - configs/vers.yaml
 logo: images/logo.png
 categories:
   - apps/dev-and-admin-tools
@@ -209,7 +211,7 @@ onInstall:
                   mkdir -p /etc//systemd/system/openvpnas.service.d/
                   echo -e "[Service]\nExecStartPost=/bin/bash -c 'r=0;while [ \$r -le 10 ]; do ps axuf | grep -v grep | grep -q iptworker && break || sleep 1; let r+=1; done; /usr/bin/jem firewall start'" > /etc/systemd/system/openvpnas.service.d/override.conf
                   rpm -q --queryformat '%{VERSION}' almalinux-release | cut -d. -f1 | dnf -y install https://as-repository.openvpn.net/as-repo-rhel$(cat).rpm
-                  dnf -y install openvpn-as dnsmasq python3-setuptools python3-idna
+                  dnf -y install "openvpn-as-${globals.version_openvpn-as}_*" dnsmasq python3-setuptools python3-idna
                   ln -sf /usr/sbin/xtables-legacy-multi /usr/sbin/iptables
             - else:
                 return:
